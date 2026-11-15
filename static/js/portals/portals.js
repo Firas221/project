@@ -12,14 +12,14 @@ const PORTALS = {
   admin: {
     title: 'Administration', allow: (u) => u.role === 'admin', topAction: booking,
     keys: ['dashboard', 'calendar', 'reservations', 'waitlist', 'events', 'guests', 'cashier', 'companies', 'invoices', '|',
-      'housekeeping', 'maintenance', 'requests', 'orders', 'restaurant', 'tickets', 'menu', 'lost-found', 'reviews', '|',
+      'housekeeping', 'maintenance', 'requests', 'orders', 'restaurant', 'tickets', 'menu', 'garage', 'lost-found', 'reviews', '|',
       'rooms', 'inventory', 'reports', 'night-audit', 'roster', '|', 'users', 'roles', 'settings', 'audit'],
   },
   // Manager: every department, rates, reports, the audit log and closing the day — but not users, roles or settings.
   manager: {
     title: 'Management', allow: (u) => u.role === 'admin' || u.role === 'manager', topAction: booking,
     keys: ['dashboard', 'calendar', 'reservations', 'waitlist', 'events', 'guests', 'cashier', 'companies', 'invoices', '|',
-      'housekeeping', 'maintenance', 'requests', 'orders', 'restaurant', 'tickets', 'menu', 'lost-found', 'reviews', '|',
+      'housekeeping', 'maintenance', 'requests', 'orders', 'restaurant', 'tickets', 'menu', 'garage', 'lost-found', 'reviews', '|',
       'rooms', 'inventory', 'reports', 'night-audit', 'roster', 'audit'],
   },
   // Accountant: reports, tax invoices, corporate accounts and cashier shifts; reservations and guests are read-only.
@@ -50,7 +50,7 @@ const PORTALS = {
   staff: {
     title: 'Front desk', allow: (u) => has(u, 'dashboard.view'), topAction: booking,
     keys: ['dashboard', 'calendar', 'reservations', 'waitlist', 'events', 'guests', 'cashier', 'companies', 'invoices', '|',
-      'housekeeping', 'maintenance', 'requests', 'orders', 'lost-found', 'reviews', '|', 'rooms', 'inventory', 'supplies', 'reports'],
+      'housekeeping', 'maintenance', 'requests', 'orders', 'garage', 'lost-found', 'reviews', '|', 'rooms', 'inventory', 'supplies', 'reports'],
   },
   // Chef: kitchen order board, menu & recipes, kitchen stock and supply requests.
   kitchen: {

@@ -12,6 +12,7 @@ import { waitlistView } from '../views/waitlist.js';
 import { myShiftsView, rosterView } from '../views/roster.js';
 import { checkView, receiptView, restaurantView, ticketsView } from '../views/restaurant.js';
 import { eventView, eventsView } from '../views/events.js';
+import { garageView } from '../views/garage.js';
 
 export const SCREENS = {
   dashboard: { label: 'Dashboard', icon: 'dashboard', perm: 'dashboard.view', view: fd.dashboardView, live: 60 },
@@ -37,6 +38,7 @@ export const SCREENS = {
   'night-audit': { label: 'Night audit', icon: 'moon', perm: 'reports.view', view: fin.nightAuditView },
   restaurant: { label: 'Restaurant', icon: 'kitchen', perm: 'restaurant.serve', view: restaurantView, live: 30 },
   tickets: { label: 'Restaurant tickets', icon: 'list', perm: 'kitchen.view', view: ticketsView, live: 15 },
+  garage: { label: 'Garage', icon: 'car', perm: 'parking.view', view: garageView, live: 5 },
   roster: { label: 'Staff roster', icon: 'calendar', perm: 'roster.manage', view: rosterView },
   'my-shifts': { label: 'My shifts', icon: 'calendar', perm: null, view: myShiftsView },
   users: { label: 'Users', icon: 'guests', perm: 'users.manage', view: admin.usersView },

@@ -2,7 +2,7 @@
 from ...core.permissions import Perm
 from ...core.validation import Bool, Int
 from ...services import (GuestRequestService, HousekeepingService, LostFoundService, MaintenanceService, MenuService,
-                         OrderService, RestaurantService, ReviewService)
+                         OrderService, ParkingService, RestaurantService, ReviewService)
 from ..router import Controller, delete, get, post, put
 
 
@@ -216,3 +216,41 @@ class RestaurantController(Controller):
     @post("/restaurant/tickets/{line_id}/ready", perm=Perm.KITCHEN_ORDERS)
     def ready(self, line_id):
         self.rs().mark_ready(line_id)
+
+
+class ParkingController(Controller):
+    def pk(self) -> ParkingService:
+        return self.svc(ParkingService)
+
+    @get("/parking", perm=Perm.PARKING_VIEW)
+    def overview(self):
+        return self.pk().overview()
+
+    @post("/parking/spaces", perm=Perm.PARKING_MANAGE)
+    def create_space(self):
+        return {**self.pk().save_space(self.body), "_created": True}
+
+    @post("/parking/spaces/bulk", perm=Perm.PARKING_MANAGE)
+    def add_many(self):
+        return self.pk().add_many(self.body)
+
+    @put("/parking/spaces/{space_id}", perm=Perm.PARKING_MANAGE)
+    def update_space(self, space_id):
+        return self.pk().save_space(self.body, space_id)
+
+    @delete("/parking/spaces/{space_id}", perm=Perm.PARKING_MANAGE)
+    def delete_space(self, space_id):
+        self.pk().delete_space(space_id)
+
+    @post("/parking/spaces/{space_id}/occupancy", perm=Perm.PARKING_MARK)
+    def mark(self, space_id):
+        return self.pk().mark(space_id, self.body.get("occupied"))
+
+    @post("/parking/sensor-key", perm=Perm.PARKING_MANAGE)
+    def sensor_key(self):
+        return self.pk().new_sensor_key()
+
+    # the sensors call this: no sign-in, no browser, the garage's key in a header instead
+    @post("/parking/sensor", audience="public", csrf=False, limit="none")
+    def sensor(self):
+        return self.pk().sensor_report(self.req.header("x-sensor-key"), self.body)

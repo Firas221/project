@@ -349,3 +349,25 @@ tr.struck td { color: var(--muted); text-decoration: line-through; }
 tr.struck td.actions { text-decoration: none; }
 .ticket-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .receipt { max-width: 560px; }
+
+/* garage */
+.garage-bar { height: 12px; border-radius: 6px; background: #1f9d55; overflow: hidden; margin-bottom: 10px; }
+.garage-bar span { display: block; height: 100%; background: #c62828; transition: width .4s; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; }
+.dot.used { background: #c62828; } .dot.free { background: #1f9d55; } .dot.closed { background: #8a8f98; }
+.garage-level { margin-top: 14px; }
+.level-count { margin-inline-start: auto; }
+.space-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.space { display: flex; flex-direction: column; gap: 2px; align-items: stretch; min-height: 86px; padding: 9px 10px; border: 2px solid transparent; border-radius: 10px;
+  color: #fff; font: inherit; text-align: start; cursor: pointer; transition: background .3s; }
+.space:disabled { cursor: default; opacity: 1; }
+.space.used { background: #c62828; } .space.free { background: #1f9d55; }
+.space.closed { background: #8a8f98; background-image: repeating-linear-gradient(45deg, transparent 0 8px, rgba(255,255,255,.18) 8px 16px); }
+.space:not(:disabled):hover, .space:focus-visible { border-color: var(--text); outline: none; }
+.space.silent { border-color: #f0c060; border-style: dashed; }
+.space-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.space-code { font-size: 15px; } .space-kind { font-size: 13px; font-weight: 700; }
+.space-state { font-size: 13px; font-weight: 600; } .space-note { font-size: 11px; opacity: .92; margin-top: auto; }
+.code-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-all; margin: 8px 0 12px; }
+.scroll-box { max-height: 300px; overflow: auto; }
+input.mini { width: 150px; padding: 4px 8px; font-size: 13px; }

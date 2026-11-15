@@ -2,6 +2,7 @@
 import datetime as dt
 import logging
 
+from ..core.clock import now_str
 from ..core.permissions import DEFAULT_ROLE_PERMISSIONS, Role
 from ..core.security import PasswordHasher, Tokens
 from ..repositories import Repositories
@@ -342,6 +343,15 @@ class DemoData:
         for n in range(1, 9):
             self.r.restaurant_tables.insert(name=f"Table {n}", seats=2 if n <= 2 else 4 if n <= 6 else 8,
                                             area="Terrace" if n > 6 else "Dining room")
+        # the garage: the ground floor is marked by hand, the basement has a sensor in every space
+        taken = {"G-02", "G-03", "G-07", "G-10", "B1-01", "B1-04", "B1-05", "B1-09", "B1-12", "B1-13", "B1-16"}
+        for level, prefix, count in (("Ground floor", "G-", 12), ("Basement 1", "B1-", 18)):
+            for n in range(1, count + 1):
+                code = f"{prefix}{n:02d}"
+                self.r.parking_spaces.insert(
+                    code=code, level=level, kind="accessible" if n <= 2 and prefix == "G-" else "electric" if n >= 17 else "standard",
+                    sensor_id=f"sensor-{code.lower()}" if prefix == "B1-" else None, occupied=int(code in taken),
+                    occupied_since=now_str() if code in taken else None, source="manual" if code in taken else "")
         self.r.rate_plans.insert(name="Bed & breakfast", name_ar="إقامة مع إفطار", meal_plan="breakfast",
                                  description="Breakfast buffet for every guest", per_adult=350, per_child=175, position=1)
         self.r.rate_plans.insert(name="Non-refundable saver", name_ar="سعر موفّر غير قابل للاسترداد", adjust_pct=-10,

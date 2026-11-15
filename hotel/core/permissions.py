@@ -101,6 +101,9 @@ class Perm:
     EVENTS_MANAGE = "events.manage"
     RESTAURANT_SERVE = "restaurant.serve"
     RESTAURANT_MANAGE = "restaurant.manage"
+    PARKING_VIEW = "parking.view"
+    PARKING_MARK = "parking.mark"
+    PARKING_MANAGE = "parking.manage"
 
     REQUESTS_MANAGE = "requests.manage"
     LOSTFOUND_REPORT = "lostfound.report"
@@ -152,6 +155,9 @@ PERMISSION_CATALOG = (
     (Perm.ORDERS_CREATE, "Kitchen", "Place room-service orders for guests"),
     (Perm.RESTAURANT_SERVE, "Restaurant", "Open tables, take orders and settle checks"),
     (Perm.RESTAURANT_MANAGE, "Restaurant", "Set up tables and void checks"),
+    (Perm.PARKING_VIEW, "Garage", "See which parking spaces are used and which are free"),
+    (Perm.PARKING_MARK, "Garage", "Mark a parking space used or free by hand"),
+    (Perm.PARKING_MANAGE, "Garage", "Set up parking spaces and their sensors"),
     (Perm.INVENTORY_VIEW, "Inventory", "View stock levels and movements"),
     (Perm.INVENTORY_REQUEST, "Inventory", "Request supplies from the store"),
     (Perm.INVENTORY_APPROVE, "Inventory", "Approve and issue supply requests"),
@@ -171,7 +177,7 @@ DEFAULT_ROLE_PERMISSIONS = {
     Role.STAFF: {
         Perm.DASHBOARD_VIEW, Perm.RESERVATIONS_VIEW, Perm.RESERVATIONS_MANAGE, Perm.FRONTDESK_CHECKIN,
         Perm.GUESTS_VIEW, Perm.GUESTS_MANAGE, Perm.REQUESTS_MANAGE, Perm.REVIEWS_MANAGE, Perm.EVENTS_VIEW, Perm.EVENTS_MANAGE,
-        Perm.BILLING_VIEW, Perm.BILLING_CHARGE, Perm.BILLING_PAYMENT,
+        Perm.BILLING_VIEW, Perm.BILLING_CHARGE, Perm.BILLING_PAYMENT, Perm.PARKING_VIEW, Perm.PARKING_MARK,
         Perm.ROOMS_VIEW, Perm.ROOMS_STATUS,
         Perm.HOUSEKEEPING_VIEW, Perm.HOUSEKEEPING_MANAGE, Perm.LOSTFOUND_REPORT, Perm.LOSTFOUND_MANAGE,
         Perm.MAINTENANCE_VIEW, Perm.MAINTENANCE_REPORT, Perm.MAINTENANCE_MANAGE,
@@ -194,6 +200,7 @@ DEFAULT_ROLE_PERMISSIONS = {
         Perm.KITCHEN_VIEW, Perm.ORDERS_CREATE, Perm.MENU_MANAGE, Perm.RESTAURANT_SERVE, Perm.RESTAURANT_MANAGE,
         Perm.INVENTORY_VIEW, Perm.INVENTORY_REQUEST, Perm.INVENTORY_APPROVE, Perm.INVENTORY_MANAGE, Perm.PURCHASING_MANAGE,
         Perm.REPORTS_VIEW, Perm.NIGHT_AUDIT_CLOSE, Perm.AUDIT_VIEW, Perm.ROSTER_MANAGE,
+        Perm.PARKING_VIEW, Perm.PARKING_MARK, Perm.PARKING_MANAGE,
     },
     # Money: invoices, VAT, corporate accounts, cashier shifts, reports. Sees reservations and guests but cannot change them.
     Role.ACCOUNTANT: {
