@@ -10,7 +10,7 @@ from .guests import GuestDocumentRepository, GuestRepository, LoyaltyRepository
 from .identity import AuditRepository, RoleRepository, SessionRepository, SettingsRepository, UserRepository
 from .inventory import (ItemRepository, MovementRepository, PurchaseOrderRepository, StockRequestRepository,
                         SupplierRepository)
-from .parking import ParkingSpaceRepository
+from .parking import ParkingSpaceRepository, ValetTicketRepository
 from .kitchen import CheckRepository, MenuRepository, OrderRepository, RestaurantTableRepository
 from .operations import (AlertRepository, AttendanceRepository, GuestRequestRepository, HousekeepingTaskRepository, LostFoundRepository,
                          MaintenanceRepository, ReviewRepository, RosterRepository)
@@ -69,6 +69,7 @@ class Repositories:
     rate_plans = cached_property(lambda self: RatePlanRepository(self.conn))
     venues = cached_property(lambda self: VenueRepository(self.conn))
     parking_spaces = cached_property(lambda self: ParkingSpaceRepository(self.conn))
+    valet_tickets = cached_property(lambda self: ValetTicketRepository(self.conn))
     events = cached_property(lambda self: EventRepository(self.conn))
     shifts = cached_property(lambda self: ShiftRepository(self.conn))
     invoices = cached_property(lambda self: InvoiceRepository(self.conn))

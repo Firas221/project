@@ -13,6 +13,7 @@ const PORTALS = [
   ['/maintenance', 'Maintenance', (u) => u.permissions.includes('maintenance.manage')],
   ['/store', 'Store', (u) => u.permissions.includes('inventory.manage')],
   ['/restaurant', 'Restaurant', (u) => u.permissions.includes('restaurant.serve')],
+  ['/valet', 'Valet', (u) => u.permissions.includes('valet.work')],
 ];
 
 export const can = (user, perm) => !perm || user.role === 'admin' || user.permissions.includes(perm);

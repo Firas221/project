@@ -63,7 +63,7 @@ test('front desk: a sensor report turns the space red by itself, and the counts 
   // a car drives into B1-02 and the one in B1-01 leaves: nobody touches the screen
   const out = await sensor([{ sensor_id: 'sensor-b1-02', occupied: true }, { sensor_id: 'sensor-b1-03', occupied: true }, { sensor_id: 'sensor-b1-01', occupied: false }]);
   assert.equal(out.changed, 3);
-  await page.waitForFunction(() => document.querySelector('#p-used').textContent === '12', null, { timeout: 15000 });
+  await page.waitForFunction(() => (document.querySelector('#p-used') || document.createElement('i')).textContent === '12', null, { timeout: 15000 });
   assert.equal(await colour(page, 'B1-02'), RED);
   assert.equal(await colour(page, 'B1-03'), RED);
   assert.equal(await colour(page, 'B1-01'), GREEN);
@@ -72,10 +72,10 @@ test('front desk: a sensor report turns the space red by itself, and the counts 
 
   // a space without a sensor is changed by hand
   await page.locator('.space', { hasText: 'G-01' }).click();
-  await page.waitForFunction(() => document.querySelector('#p-used').textContent === '13');
+  await page.waitForFunction(() => (document.querySelector('#p-used') || document.createElement('i')).textContent === '13');
   assert.equal(await colour(page, 'G-01'), RED);
   await page.locator('.space', { hasText: 'G-01' }).click();
-  await page.waitForFunction(() => document.querySelector('#p-used').textContent === '12');
+  await page.waitForFunction(() => (document.querySelector('#p-used') || document.createElement('i')).textContent === '12');
   assert.equal(await colour(page, 'G-01'), GREEN);
   assert.deepEqual(problems, []);
   await context.close();

@@ -371,3 +371,16 @@ tr.struck td.actions { text-decoration: none; }
 .code-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-all; margin: 8px 0 12px; }
 .scroll-box { max-height: 300px; overflow: auto; }
 input.mini { width: 150px; padding: 4px 8px; font-size: 13px; }
+
+/* valet */
+.valet-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+@media (max-width: 900px) { .valet-board { grid-template-columns: 1fr; } }
+.valet-col { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-height: 120px; }
+.valet-col h2 { font-size: 14px; margin: 0; display: flex; align-items: center; gap: 8px; }
+.valet-col .count { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0 8px; font-size: 12px; }
+.valet-card { background: var(--surface); border: 1px solid var(--border); border-inline-start: 4px solid var(--info); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; box-shadow: var(--shadow); }
+.valet-card.requested { border-inline-start-color: var(--bad); background: var(--bad-bg); }
+.valet-card.parked { border-inline-start-color: var(--good); }
+.valet-plate { font: 700 18px/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .04em; }
+.valet-space b { font-size: 15px; }
+.valet-card .btn-row { margin-top: 6px; flex-wrap: wrap; }

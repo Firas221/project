@@ -21,11 +21,12 @@ class Role:
     MAINTENANCE = "maintenance"      # maintenance technician
     STOREKEEPER = "storekeeper"
     WAITER = "waiter"                # restaurant: takes orders at the tables and settles the bill
+    VALET = "valet"                  # valet driver: takes guests' cars, parks them and brings them back
     ACCOUNTANT = "accountant"
     MANAGER = "manager"              # runs the hotel day to day; no users, settings or backups
     GUEST = "guest"
 
-    EDITABLE = (MANAGER, STAFF, ACCOUNTANT, CHEF, WAITER, SUPERVISOR, HOUSEKEEPER, MAINTENANCE, STOREKEEPER)
+    EDITABLE = (MANAGER, STAFF, ACCOUNTANT, CHEF, WAITER, SUPERVISOR, HOUSEKEEPER, MAINTENANCE, STOREKEEPER, VALET)
     EMPLOYEES = (ADMIN,) + EDITABLE
     ALL = EMPLOYEES + (GUEST,)
 
@@ -40,6 +41,7 @@ class Role:
         HOUSEKEEPER: "Housekeeper",
         MAINTENANCE: "Maintenance technician",
         STOREKEEPER: "Storekeeper",
+        VALET: "Valet driver",
         GUEST: "Guest (client)",
     }
     # The web portal each role lands on after signing in.
@@ -54,6 +56,7 @@ class Role:
         HOUSEKEEPER: "/housekeeping",
         MAINTENANCE: "/maintenance",
         STOREKEEPER: "/store",
+        VALET: "/valet",
         GUEST: "/account",
     }
 
@@ -104,6 +107,8 @@ class Perm:
     PARKING_VIEW = "parking.view"
     PARKING_MARK = "parking.mark"
     PARKING_MANAGE = "parking.manage"
+    VALET_WORK = "valet.work"
+    VALET_REQUEST = "valet.request"
 
     REQUESTS_MANAGE = "requests.manage"
     LOSTFOUND_REPORT = "lostfound.report"
@@ -158,6 +163,8 @@ PERMISSION_CATALOG = (
     (Perm.PARKING_VIEW, "Garage", "See which parking spaces are used and which are free"),
     (Perm.PARKING_MARK, "Garage", "Mark a parking space used or free by hand"),
     (Perm.PARKING_MANAGE, "Garage", "Set up parking spaces and their sensors"),
+    (Perm.VALET_WORK, "Garage", "Valet: take guests' cars, park them and hand them back"),
+    (Perm.VALET_REQUEST, "Garage", "Valet: see the cars and ask for one to be brought to the door"),
     (Perm.INVENTORY_VIEW, "Inventory", "View stock levels and movements"),
     (Perm.INVENTORY_REQUEST, "Inventory", "Request supplies from the store"),
     (Perm.INVENTORY_APPROVE, "Inventory", "Approve and issue supply requests"),
@@ -177,7 +184,7 @@ DEFAULT_ROLE_PERMISSIONS = {
     Role.STAFF: {
         Perm.DASHBOARD_VIEW, Perm.RESERVATIONS_VIEW, Perm.RESERVATIONS_MANAGE, Perm.FRONTDESK_CHECKIN,
         Perm.GUESTS_VIEW, Perm.GUESTS_MANAGE, Perm.REQUESTS_MANAGE, Perm.REVIEWS_MANAGE, Perm.EVENTS_VIEW, Perm.EVENTS_MANAGE,
-        Perm.BILLING_VIEW, Perm.BILLING_CHARGE, Perm.BILLING_PAYMENT, Perm.PARKING_VIEW, Perm.PARKING_MARK,
+        Perm.BILLING_VIEW, Perm.BILLING_CHARGE, Perm.BILLING_PAYMENT, Perm.PARKING_VIEW, Perm.PARKING_MARK, Perm.VALET_REQUEST,
         Perm.ROOMS_VIEW, Perm.ROOMS_STATUS,
         Perm.HOUSEKEEPING_VIEW, Perm.HOUSEKEEPING_MANAGE, Perm.LOSTFOUND_REPORT, Perm.LOSTFOUND_MANAGE,
         Perm.MAINTENANCE_VIEW, Perm.MAINTENANCE_REPORT, Perm.MAINTENANCE_MANAGE,
@@ -200,7 +207,7 @@ DEFAULT_ROLE_PERMISSIONS = {
         Perm.KITCHEN_VIEW, Perm.ORDERS_CREATE, Perm.MENU_MANAGE, Perm.RESTAURANT_SERVE, Perm.RESTAURANT_MANAGE,
         Perm.INVENTORY_VIEW, Perm.INVENTORY_REQUEST, Perm.INVENTORY_APPROVE, Perm.INVENTORY_MANAGE, Perm.PURCHASING_MANAGE,
         Perm.REPORTS_VIEW, Perm.NIGHT_AUDIT_CLOSE, Perm.AUDIT_VIEW, Perm.ROSTER_MANAGE,
-        Perm.PARKING_VIEW, Perm.PARKING_MARK, Perm.PARKING_MANAGE,
+        Perm.PARKING_VIEW, Perm.PARKING_MARK, Perm.PARKING_MANAGE, Perm.VALET_WORK, Perm.VALET_REQUEST,
     },
     # Money: invoices, VAT, corporate accounts, cashier shifts, reports. Sees reservations and guests but cannot change them.
     Role.ACCOUNTANT: {
@@ -218,6 +225,7 @@ DEFAULT_ROLE_PERMISSIONS = {
         Perm.LOSTFOUND_REPORT, Perm.INVENTORY_REQUEST,
     },
     Role.WAITER: {Perm.RESTAURANT_SERVE, Perm.MAINTENANCE_REPORT},
+    Role.VALET: {Perm.VALET_WORK, Perm.VALET_REQUEST, Perm.PARKING_VIEW, Perm.PARKING_MARK, Perm.MAINTENANCE_REPORT},
     Role.STOREKEEPER: {
         Perm.INVENTORY_VIEW, Perm.INVENTORY_MANAGE, Perm.INVENTORY_APPROVE, Perm.INVENTORY_REQUEST,
         Perm.PURCHASING_MANAGE, Perm.MAINTENANCE_REPORT,

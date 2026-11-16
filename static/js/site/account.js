@@ -106,12 +106,18 @@ async function stayView(el, id) {
         `<div class="line-item"><span>${esc(o.code)} · ${fmtDateTime(o.created_at)}</span>${badge(o.status)}<b>${money(o.total)}</b></div>`).join('')}</div></div>` : ''}
         ${r.requests.length ? `<div class="card"><div class="card-head"><h2>${t('requests')}</h2></div><div class="card-body">${r.requests.map((q) =>
           `<div class="line-item"><span>${esc(label(q.kind))}: ${esc(q.message)}${q.response ? `<br><span class="small text-good">↳ ${esc(q.response)}</span>` : ''}</span>${badge(q.status)}</div>`).join('')}</div></div>` : ''}
+        ${r.valet.length ? `<div class="card" id="my-car"><div class="card-head"><h2>${t('myCar')}</h2></div><div class="card-body">${r.valet.map((c) =>
+          `<div class="line-item"><span><b dir="ltr">${esc(c.plate)}</b> ${esc(c.vehicle)}</span>${c.status === 'requested' ? `<span class="badge b-info">${t('carOnItsWay')}</span>`
+            : `<button class="btn primary sm" data-car="${c.id}">${t('bringMyCar')}</button>`}</div>`).join('')}</div></div>` : ''}
         ${r.special_requests ? `<div class="card card-body"><b>${t('specialRequests')}</b><p class="pre">${esc(r.special_requests)}</p></div>` : ''}</div></div>`;
   const b = (sel, fn) => { const x = $(sel, el); if (x) x.addEventListener('click', fn); };
   b('#cancel', async () => {
     if (await modal({ title: t('cancel'), body: `<p>${esc(r.code)} · ${fmtDate(r.check_in)}</p>`, submit: t('cancel'), danger: true, cancel: t('back'), onSubmit: async () => true })
       && await guarded(() => POST(`/portal/reservations/${r.id}/cancel`), '✓')) route();
   });
+  el.querySelectorAll('[data-car]').forEach((x) => x.addEventListener('click', async () => {
+    if (await guarded(() => POST(`/portal/valet/${x.dataset.car}/request`), t('carRequested'))) route();
+  }));
   b('#change', () => changeBooking(r));
   b('#order', () => orderFood(r));
   b('#req', async () => {

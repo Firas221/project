@@ -20,6 +20,7 @@ from .reports import DashboardService, NightAuditService, ReportService
 from .reservations import ReservationService
 from .parking import ParkingService
 from .restaurant import RestaurantService
+from .valet import ValetService
 from .roster import RosterService
 from .waitlist import WaitlistService
 
@@ -28,6 +29,6 @@ __all__ = [
     "GuestPortalService", "GuestRequestService", "GuestService", "HousekeepingService", "InventoryService",
     "InvoiceService", "LostFoundService", "LoyaltyService", "MaintenanceService", "MenuService", "NightAuditService",
     "NotificationService", "OrderService", "PricingService", "PrivacyService", "PublicService", "PurchasingService",
-    "ParkingService", "ReportService", "ReservationService", "RestaurantService", "RosterService", "ReviewService", "RoleService", "RoomService", "Service", "ServiceContext",
+    "ParkingService", "ReportService", "ValetService", "ReservationService", "RestaurantService", "RosterService", "ReviewService", "RoleService", "RoomService", "Service", "ServiceContext",
     "SettingsService", "StockRequestService", "TaxCalculator", "UserAdminService", "WaitlistService",
 ]

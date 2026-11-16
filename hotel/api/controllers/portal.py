@@ -98,6 +98,10 @@ class GuestPortalController(Controller):
     def request(self, reservation_id):
         return self.portal().request(reservation_id, self.body.get("kind"), self.body.get("message"))
 
+    @post("/portal/valet/{ticket_id}/request", audience="guest")
+    def request_car(self, ticket_id):
+        return self.portal().request_car(ticket_id)
+
     @post("/portal/reservations/{reservation_id}/review", audience="guest")
     def review(self, reservation_id):
         return self.portal().review(reservation_id, self.body.get("rating"), self.body.get("comment"))

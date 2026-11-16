@@ -23,6 +23,7 @@ PAGES = {
     "/maintenance": "maintenance.html",
     "/store": "store.html",
     "/restaurant": "restaurant.html",
+    "/valet": "valet.html",
     "/account": "account.html",
     "/privacy": "privacy.html",
 }

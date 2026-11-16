@@ -59,7 +59,7 @@ It prints a one-time admin password; you must change it at first sign-in. Then r
 
 **Administrator** has everything below, plus:
 - Users, including one-time passwords, unlocking accounts, signing users out everywhere and resetting 2FA.
-- The **roles & permissions matrix**, which decides what each of the eight other staff roles may do.
+- The **roles & permissions matrix**, which decides what each of the other staff roles may do.
 - Hotel, tax and security settings.
 - Audit log and e-mail outbox.
 - Night audit (by hand, or automatically at a set time), backups and one-click restore.
@@ -110,6 +110,26 @@ It prints a one-time admin password; you must change it at first sign-in. Then r
   - Review the stay afterwards.
   - Edit their profile, download their data, or delete their account.
 - E-mails (confirmation, changes, a reminder before arrival, invoice) arrive in the guest's language, English or Arabic.
+
+## Garage and valet
+
+**Garage** (front desk, managers and valet drivers) is a live map with one square per parking space: **red** when a car is in it, **green** when it is free, grey when it is out of service. The number of used and free spaces is shown for the whole garage and for each level, and the screen updates by itself every few seconds.
+
+The system does not see cars on its own. Each space needs a parking sensor (or a camera system) that reports "car" or "no car":
+
+```
+POST /api/parking/sensor
+X-Sensor-Key: <the key created under "Spaces & sensors…">
+{"readings": [{"sensor_id": "sensor-b1-01", "occupied": true}, {"sensor_id": "sensor-b1-02", "occupied": false}]}
+```
+
+A space without a sensor is changed by clicking it. A sensor that stops reporting for 15 minutes is flagged. To watch the map change without real sensors:
+
+```bash
+python3 tools/garage_sensor_simulator.py --key pk_xxxxxxxx
+```
+
+**Valet** (sign in at `/valet`, demo login `valet` / `ValetPass123`): a driver receives a car at the door, parks it in a free space (which turns red on the map) and hands it back. The car is asked for by the front desk, or by the guest with **Bring my car** in their account; the drivers get an alert. The fee (Settings → *Valet fee per car*) goes on the room bill of a guest who is staying, or is paid by cash or card with a numbered `VLT-` receipt that is counted in the driver's till and in the VAT report. Only a manager can waive it.
 
 ## Built for Egypt
 

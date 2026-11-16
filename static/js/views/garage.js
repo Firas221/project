@@ -32,7 +32,7 @@ export async function garageView(el, { ctx, alive }) {
       title="${esc(s.code)} — ${esc(kindLabel(s.kind))}">
       <span class="space-top"><b class="space-code">${esc(s.code)}</b>${KIND_MARK[s.kind] ? `<span class="space-kind" title="${esc(kindLabel(s.kind))}">${KIND_MARK[s.kind]}</span>` : ''}</span>
       <span class="space-state">${word}</span>
-      <span class="space-note">${s.silent ? '⚠ <span>Sensor silent</span>' : s.occupied && !s.out_of_service ? `<span>${since(s.occupied_since)}</span>` : `<span>${how}</span>`}</span></button>`;
+      <span class="space-note">${s.silent ? '⚠ <span>Sensor silent</span>' : s.occupied && !s.out_of_service ? (s.valet_plate ? `<span dir="ltr">${esc(s.valet_plate)}</span>` : `<span>${since(s.occupied_since)}</span>`) : `<span>${how}</span>`}</span></button>`;
   };
   el.innerHTML = `<div class="page-head"><div class="grow"><h1>Garage</h1>
       <div class="sub">Each square is one parking space. Red: a car is in it. Green: it is free.${mark ? ' Click a space to change it by hand.' : ''}</div></div>

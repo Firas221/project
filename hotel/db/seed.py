@@ -22,6 +22,7 @@ DEFAULT_SETTINGS = {
     "second_currency": "",          # e.g. USD: prices are also shown in it and payments can be taken in it
     "exchange_rate": "0",           # how much of the hotel's currency one unit of the second currency buys
     "service_charge_rate": "12",
+    "valet_fee": "100",             # per car, before service charge and VAT. 0: valet parking is free
     "vat_rate": "14",
     "city_tax_rate": "0",
     "tax_registration_number": "000-000-000",
@@ -69,6 +70,7 @@ DEMO_PASSWORDS = {
     "tech": "TechPass123",
     "store": "StorePass123",
     "waiter": "WaiterPass123",
+    "valet": "ValetPass123",
     "guest": "GuestPass123",
 }
 
@@ -133,6 +135,7 @@ class DemoData:
             ("tech", "Tarek Aziz", Role.MAINTENANCE, "tarek.aziz@nileharbor.example"),
             ("store", "Youssef Nabil", Role.STOREKEEPER, "youssef.nabil@nileharbor.example"),
             ("waiter", "Salma Fathy", Role.WAITER, "salma.fathy@nileharbor.example"),
+            ("valet", "Hany Sobhy", Role.VALET, "hany.sobhy@nileharbor.example"),
         ]
         ids = {}
         for username, name, role, email in people:
@@ -352,6 +355,12 @@ class DemoData:
                     code=code, level=level, kind="accessible" if n <= 2 and prefix == "G-" else "electric" if n >= 17 else "standard",
                     sensor_id=f"sensor-{code.lower()}" if prefix == "B1-" else None, occupied=int(code in taken),
                     occupied_since=now_str() if code in taken else None, source="manual" if code in taken else "")
+        # one car is already with the valet: it belongs to the guest in room 301 and stands in G-03
+        staying = self.r.reservations.first_by(code="RHV1001")
+        if staying:
+            self.r.valet_tickets.insert(code="VDEMO1", plate="ABC 1234", vehicle="White Toyota Corolla", customer_name=staying["guest_name"],
+                                        reservation_id=staying["id"], key_tag="12", status="parked", received_at=now_str(), parked_at=now_str(),
+                                        space_id=self.r.parking_spaces.first_by(code="G-03")["id"], received_by=self.users.get("valet"))
         self.r.rate_plans.insert(name="Bed & breakfast", name_ar="إقامة مع إفطار", meal_plan="breakfast",
                                  description="Breakfast buffet for every guest", per_adult=350, per_child=175, position=1)
         self.r.rate_plans.insert(name="Non-refundable saver", name_ar="سعر موفّر غير قابل للاسترداد", adjust_pct=-10,

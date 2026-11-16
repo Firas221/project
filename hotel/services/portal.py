@@ -164,7 +164,16 @@ class GuestPortalService(Service):
             "requests": [{"kind": q["kind"], "message": q["message"], "status": q["status"], "response": q["response"],
                           "created_at": q["created_at"]} for q in self.repos.guest_requests.fetch_all(
                 self.repos.guest_requests.select_sql + " WHERE t.reservation_id=? ORDER BY t.id DESC", (res["id"],))],
+            "valet": self._valet().for_guest(res["guest_id"], res["id"]),
         }
+
+    def _valet(self):
+        from .valet import ValetService
+        return self.use(ValetService)
+
+    def request_car(self, ticket_id: int) -> dict:
+        """The guest asks for their car to be brought to the door."""
+        return self._valet().request_by_guest(self._guest_id(), ticket_id)
 
     def book(self, data: dict) -> dict:
         gid = self._guest_id()

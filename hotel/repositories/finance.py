@@ -134,7 +134,8 @@ class ShiftRepository(BaseRepository):
         " (SELECT COUNT(*) FROM payments p WHERE p.shift_id = t.id) AS payment_count,"
         " ROUND(COALESCE((SELECT SUM(total) FROM restaurant_checks k WHERE k.shift_id = t.id AND k.status='paid' AND k.paid_method='cash'),0),2) AS restaurant_cash,"
         " ROUND(COALESCE((SELECT SUM(total) FROM restaurant_checks k WHERE k.shift_id = t.id AND k.status='paid'),0),2) AS restaurant_taken,"
-        " ROUND(COALESCE((SELECT SUM(amount) FROM event_payments e WHERE e.shift_id = t.id AND e.method='cash'),0),2) AS events_cash"
+        " ROUND(COALESCE((SELECT SUM(amount) FROM event_payments e WHERE e.shift_id = t.id AND e.method='cash'),0),2) AS events_cash,"
+        " ROUND(COALESCE((SELECT SUM(total) FROM valet_tickets v WHERE v.shift_id = t.id AND v.settlement='cash'),0),2) AS valet_cash"
         " FROM cashier_shifts t JOIN users u ON u.id = t.user_id"
     )
     default_order = "t.id DESC"

@@ -12,14 +12,14 @@ const PORTALS = {
   admin: {
     title: 'Administration', allow: (u) => u.role === 'admin', topAction: booking,
     keys: ['dashboard', 'calendar', 'reservations', 'waitlist', 'events', 'guests', 'cashier', 'companies', 'invoices', '|',
-      'housekeeping', 'maintenance', 'requests', 'orders', 'restaurant', 'tickets', 'menu', 'garage', 'lost-found', 'reviews', '|',
+      'housekeeping', 'maintenance', 'requests', 'orders', 'restaurant', 'tickets', 'menu', 'garage', 'valet', 'lost-found', 'reviews', '|',
       'rooms', 'inventory', 'reports', 'night-audit', 'roster', '|', 'users', 'roles', 'settings', 'audit'],
   },
   // Manager: every department, rates, reports, the audit log and closing the day — but not users, roles or settings.
   manager: {
     title: 'Management', allow: (u) => u.role === 'admin' || u.role === 'manager', topAction: booking,
     keys: ['dashboard', 'calendar', 'reservations', 'waitlist', 'events', 'guests', 'cashier', 'companies', 'invoices', '|',
-      'housekeeping', 'maintenance', 'requests', 'orders', 'restaurant', 'tickets', 'menu', 'garage', 'lost-found', 'reviews', '|',
+      'housekeeping', 'maintenance', 'requests', 'orders', 'restaurant', 'tickets', 'menu', 'garage', 'valet', 'lost-found', 'reviews', '|',
       'rooms', 'inventory', 'reports', 'night-audit', 'roster', 'audit'],
   },
   // Accountant: reports, tax invoices, corporate accounts and cashier shifts; reservations and guests are read-only.
@@ -40,6 +40,12 @@ const PORTALS = {
     keys: ['restaurant', 'tickets', 'cashier', 'maintenance'],
     screens: { restaurant: { label: 'Tables' }, cashier: { label: 'My till', perm: 'restaurant.serve' }, tickets: { label: 'Kitchen queue', perm: 'restaurant.serve' }, maintenance: { label: 'Report an issue' } },
   },
+  // Valet driver: the cars being looked after, the garage map and the till.
+  valet: {
+    title: 'Valet', allow: (u) => has(u, 'valet.work'),
+    keys: ['valet', 'garage', 'cashier', 'maintenance'],
+    screens: { valet: { label: 'Cars' }, cashier: { label: 'My till', perm: 'valet.work' }, maintenance: { label: 'Report an issue' } },
+  },
   // Storekeeper: stock, purchasing and the departments' supply requests.
   store: {
     title: 'Store', allow: (u) => has(u, 'inventory.manage'),
@@ -50,7 +56,7 @@ const PORTALS = {
   staff: {
     title: 'Front desk', allow: (u) => has(u, 'dashboard.view'), topAction: booking,
     keys: ['dashboard', 'calendar', 'reservations', 'waitlist', 'events', 'guests', 'cashier', 'companies', 'invoices', '|',
-      'housekeeping', 'maintenance', 'requests', 'orders', 'garage', 'lost-found', 'reviews', '|', 'rooms', 'inventory', 'supplies', 'reports'],
+      'housekeeping', 'maintenance', 'requests', 'orders', 'garage', 'valet', 'lost-found', 'reviews', '|', 'rooms', 'inventory', 'supplies', 'reports'],
   },
   // Chef: kitchen order board, menu & recipes, kitchen stock and supply requests.
   kitchen: {

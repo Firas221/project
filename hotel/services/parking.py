@@ -67,6 +67,9 @@ class ParkingService(Service):
         for s in spaces:
             # a sensor that was reporting and has gone quiet may be broken: the colour can no longer be trusted
             s["silent"] = bool(s["sensor_id"] and not s["out_of_service"] and s["last_seen_at"] and s["last_seen_at"] < cutoff)
+        parked = {t["space_id"]: t for t in self.repos.valet_tickets.active() if t["space_id"]}
+        for s in spaces:
+            s["valet_plate"] = parked[s["id"]]["plate"] if s["id"] in parked else ""
         levels = []
         for name in dict.fromkeys(s["level"] for s in spaces):
             levels.append({"level": name, **self._count([s for s in spaces if s["level"] == name])})
@@ -128,6 +131,8 @@ class ParkingService(Service):
     def delete_space(self, space_id: int) -> None:
         self.require(Perm.PARKING_MANAGE)
         space = self.repos.parking_spaces.require(space_id)
+        if any(t["space_id"] == space_id for t in self.repos.valet_tickets.active()):
+            raise Conflict("A valet car is parked in this space")
         self.repos.parking_spaces.delete(space_id)
         self.audit("parking_space_delete", "parking_space", space_id, space["code"])
 

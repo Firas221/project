@@ -58,6 +58,7 @@ class SettingsSchema(Schema):
     auto_stayover_tasks = Bool()
     stayover_time = Time()
     arrival_reminder_days = Number(min_value=0, max_value=14, integer=True)
+    valet_fee = Number(min_value=0, max_value=100_000, places=2)
 
 
 class UserAdminService(Service):

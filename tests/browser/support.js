@@ -19,6 +19,7 @@ const USERS = {
   tech: ['tech', 'TechPass123', '/maintenance'],
   store: ['store', 'StorePass123', '/store'],
   waiter: ['waiter', 'WaiterPass123', '/restaurant'],
+  valet: ['valet', 'ValetPass123', '/valet'],
   guest: ['amelia.hart@example.com', 'GuestPass123', '/account'],
 };
 

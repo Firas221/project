@@ -2,7 +2,7 @@
 from ...core.permissions import Perm
 from ...core.validation import Bool, Int
 from ...services import (GuestRequestService, HousekeepingService, LostFoundService, MaintenanceService, MenuService,
-                         OrderService, ParkingService, RestaurantService, ReviewService)
+                         OrderService, ParkingService, RestaurantService, ReviewService, ValetService)
 from ..router import Controller, delete, get, post, put
 
 
@@ -254,3 +254,28 @@ class ParkingController(Controller):
     @post("/parking/sensor", audience="public", csrf=False, limit="none")
     def sensor(self):
         return self.pk().sensor_report(self.req.header("x-sensor-key"), self.body)
+
+
+class ValetController(Controller):
+    def vs(self) -> ValetService:
+        return self.svc(ValetService)
+
+    @get("/valet")
+    def board(self):
+        return self.vs().board()
+
+    @post("/valet/tickets", perm=Perm.VALET_WORK)
+    def receive(self):
+        return {**self.vs().receive(self.body), "_created": True}
+
+    @post("/valet/tickets/{ticket_id}/park", perm=Perm.VALET_WORK)
+    def park(self, ticket_id):
+        return self.vs().park(ticket_id, self.body.get("space_id"))
+
+    @post("/valet/tickets/{ticket_id}/request")
+    def ask(self, ticket_id):
+        return self.vs().request(ticket_id)
+
+    @post("/valet/tickets/{ticket_id}/return", perm=Perm.VALET_WORK)
+    def hand_back(self, ticket_id):
+        return self.vs().hand_back(ticket_id, self.body.get("settlement"))

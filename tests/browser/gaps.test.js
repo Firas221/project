@@ -171,8 +171,9 @@ test('website: a guest picks breakfast, then a non-refundable rate that cannot b
 
   await searchStay(page, 130, 132);
   const second = page.locator('.offer').first();
+  const usual = number(await second.locator('[data-price]').innerText());        // these nights may be priced differently from the first stay
   await second.locator('.rate-opt', { hasText: 'Non-refundable saver' }).locator('input').check();
-  assert.ok(number(await second.locator('[data-price]').innerText()) < standard, 'the saver rate is cheaper');
+  assert.ok(number(await second.locator('[data-price]').innerText()) < usual, 'the saver rate is cheaper');
   await second.locator('[data-book]').click();
   await page.waitForSelector('.modal');
   await page.click('.modal button[type=submit]');

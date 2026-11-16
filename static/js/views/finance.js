@@ -19,7 +19,8 @@ export async function cashierView(el, { ctx, alive }) {
         ${cur.foreign_cash_taken ? `<dt>Foreign cash taken</dt><dd id="foreign-cash">${cur.foreign_cash_taken.toFixed(2)} ${esc(cur.foreign_currency)} <span class="small muted">(kept apart from the drawer count)</span></dd>` : ''}<dt>All payments</dt><dd>${money(cur.total_taken)} (${cur.payment_count})</dd>
         ${cur.restaurant_taken ? `<dt>Restaurant cash</dt><dd id="restaurant-cash">${money(cur.restaurant_cash)} <span class="small muted">of ${money(cur.restaurant_taken)} taken</span></dd>` : ''}
         ${cur.events_cash ? `<dt>Event cash</dt><dd>${money(cur.events_cash)}</dd>` : ''}
-        <dt>Expected in drawer</dt><dd><b>${money(cur.opening_float + cur.cash_taken + cur.restaurant_cash + cur.events_cash)}</b></dd></dl><button class="btn primary" id="close" style="margin-top:12px">Close shift &amp; count cash</button>`
+        ${cur.valet_cash ? `<dt>Valet cash</dt><dd id="valet-cash">${money(cur.valet_cash)}</dd>` : ''}
+        <dt>Expected in drawer</dt><dd><b>${money(cur.opening_float + cur.cash_taken + cur.restaurant_cash + cur.events_cash + cur.valet_cash)}</b></dd></dl><button class="btn primary" id="close" style="margin-top:12px">Close shift &amp; count cash</button>`
         : '<button class="btn primary" id="open">Open shift</button>'}</div></div>
       <div class="card"><div class="card-head"><h2>Recent shifts</h2></div>${table(['Cashier', 'Opened', 'Closed', ['Expected', 'num'], ['Counted', 'num'], ['Variance', 'num']],
         data.shifts.map((s) => `<tr class="clickable" data-shift="${s.id}"><td>${esc(s.user_name)}</td><td class="small">${fmtDateTime(s.opened_at)}</td><td class="small">${s.closed_at ? fmtDateTime(s.closed_at) : badge('in_progress', 'Open')}</td>
@@ -113,7 +114,8 @@ export async function reportsView(el, { params, ctx, alive }) {
       ${tile('Payments', money(T.payments), 'collected')}${tile('VAT invoiced', money(T.vat), `on ${money(T.invoiced_total)} invoiced`)}
       ${tile('Guest rating', r.reviews.average ? r.reviews.average + ' / 5' : '—', `${r.reviews.count} reviews`)}
       ${r.restaurant.checks || r.restaurant.charged_to_rooms ? tile('Restaurant', money(r.restaurant.total), `${r.restaurant.checks} checks · ${r.restaurant.covers} guests`) : ''}
-      ${r.events.events ? tile('Events', money(r.events.total), `${r.events.events} completed`) : ''}</div>
+      ${r.events.events ? tile('Events', money(r.events.total), `${r.events.events} completed`) : ''}
+      ${r.valet.cars ? tile('Valet', money(r.valet.total + r.valet.charged_to_rooms), `${r.valet.cars} cars`) : ''}</div>
     <div class="card" style="margin-bottom:16px"><div class="card-head"><h2 class="grow">Daily occupancy</h2><span class="small muted">% of rooms sold each night · hover for details</span></div>
       <div class="card-body"><div class="chart" id="chart"></div></div></div>
     <div class="grid g3" style="margin-bottom:16px">
@@ -198,7 +200,11 @@ export async function taxView(el, { params, alive }) {
     <div class="card" style="margin-top:16px"><div class="card-head"><h2>Event invoices</h2></div>
       ${table(['Invoice', 'Date', 'Event', 'Bill to', ['Subtotal', 'num'], ['Service', 'num'], ['VAT', 'num'], ['Total', 'num']], r.events.invoices.map((x) => `
       <tr class="clickable" data-href="#/events/${x.id}"><td>${esc(x.invoice_number)}</td><td class="small">${fmtDate(x.completed_at)}</td><td>${esc(x.title)}</td><td>${esc(x.company_name || x.organizer_name)}</td>
-      <td class="num">${money(x.subtotal)}</td><td class="num">${money(x.service_charge)}</td><td class="num">${money(x.vat)}</td><td class="num">${money(x.total)}</td></tr>`).join(''), 'No event invoices in this period')}</div>`;
+      <td class="num">${money(x.subtotal)}</td><td class="num">${money(x.service_charge)}</td><td class="num">${money(x.vat)}</td><td class="num">${money(x.total)}</td></tr>`).join(''), 'No event invoices in this period')}</div>
+    <div class="card" style="margin-top:16px"><div class="card-head"><h2 class="grow">Valet receipts</h2><span class="small muted">Fees put on a room are on the room invoices above</span></div>
+      ${table(['Receipt', 'Date', 'Car', 'Guest', ['Subtotal', 'num'], ['Service', 'num'], ['VAT', 'num'], ['Total', 'num']], r.valet.receipts.map((x) => `
+      <tr><td>${esc(x.receipt_number)}</td><td class="small">${fmtDate(x.returned_at)}</td><td dir="ltr">${esc(x.plate)}</td><td>${esc(x.customer_name)}</td><td class="num">${money(x.subtotal)}</td>
+      <td class="num">${money(x.service_charge)}</td><td class="num">${money(x.vat)}</td><td class="num">${money(x.total)}</td></tr>`).join(''), 'No valet receipts in this period')}</div>`;
   bindRowLinks(el);
   const go = () => { location.hash = '#/tax?' + qs({ from: $('#from').value, to: $('#to').value }); };
   $('#from', el).addEventListener('change', go);

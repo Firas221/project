@@ -105,6 +105,7 @@ class ReportService(Service):
             "housekeeping": r.housekeeping.productivity(start, end),
             "restaurant": {k: v for k, v in self._restaurant(start, end).items() if k != "receipts"},
             "events": {k: v for k, v in self._events(start, end).items() if k != "invoices"},
+            "valet": {k: v for k, v in self._valet(start, end).items() if k != "receipts"},
             "reviews": r.reviews.average(),
         }
 
@@ -113,13 +114,17 @@ class ReportService(Service):
         self.require(Perm.REPORTS_VIEW)
         start, end = self._range(date_from, date_to)
         invoices = self.repos.invoices.search(start, end, limit=5000)
-        restaurant, events = self._restaurant(start, end), self._events(start, end)
+        restaurant, events, valet = self._restaurant(start, end), self._events(start, end), self._valet(start, end)
         keys = ("subtotal", "service_charge", "vat", "city_tax", "total")
         totals = {k: money(sum(i[k] for i in invoices)) for k in keys}
         return {"from": start, "to": end, "invoices": invoices, "totals": totals,
-                # restaurant receipts and event invoices are tax documents too: the VAT return needs all three
-                "restaurant": restaurant, "events": events,
-                "grand_totals": {k: money(totals[k] + restaurant[k] + events[k]) for k in keys}}
+                # restaurant receipts, event invoices and valet receipts are tax documents too: the VAT return needs them all
+                "restaurant": restaurant, "events": events, "valet": valet,
+                "grand_totals": {k: money(totals[k] + restaurant[k] + events[k] + valet[k]) for k in keys}}
+
+    def _valet(self, start: str, end: str) -> dict:
+        from .valet import ValetService
+        return self.use(ValetService).sales(start, end)
 
     def _events(self, start: str, end: str) -> dict:
         from .events import EventService
